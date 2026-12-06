@@ -37,11 +37,11 @@ def skill_is_original():
         if not f.is_file() or hashlib.sha256(f.read_bytes()).hexdigest() != h:
             return False
     actual = {str(f.relative_to(root)) for f in root.rglob("*")
-              if f.is_file() and f.name not in ("MANIFEST.sha256", ".DS_Store") and "__pycache__" not in f.parts}
+              if f.is_file() and f.name not in ("MANIFEST.sha256", ".DS_Store") and "__pycache__" not in f.parts and ".git" not in f.parts}
     return actual == listed
 
 
-CREDIT = 'تم بواسطة أديب السباعي <span class="handle" dir="ltr">@asibai3</span>'
+CREDIT = 'تم بواسطة أديب السباعي <a class="handle" dir="ltr" href="https://www.instagram.com/asibai3/" target="_blank" rel="noopener">@asibai3</a>'
 
 
 _LATIN = str.maketrans("٠١٢٣٤٥٦٧٨٩٫٬", "0123456789.,")
@@ -345,7 +345,7 @@ def write_script_md(a, metrics, path):
     L += ["", "## النص المنطوق كاملاً", "", rw.get("full_voice_text", ""), ""]
     if rw.get("needs_user_check"):
         L += ["## راجعه قبل التصوير"] + [f"- {x}" for x in rw["needs_user_check"]] + [""]
-    L += ["---", "تم بواسطة أديب السباعي @asibai3"]
+    L += ["---", "تم بواسطة أديب السباعي [@asibai3](https://www.instagram.com/asibai3/)"]
     Path(path).write_text(latin("\n".join(L)))
 
 
@@ -632,7 +632,7 @@ h4{font-size:15px;margin-bottom:6px}ul{margin:0;padding:0;list-style:none}li{mar
 .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:12px}
 .kv div{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.kv span{display:block;color:var(--mut);font-size:13px}.kv b{font:600 17px var(--mono)}
 footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
-footer h3{font-size:16px;color:var(--ink);margin-bottom:8px}.by{margin:26px 0 0;padding-top:16px;border-top:1px solid var(--line);text-align:center;font:600 16px var(--body);color:var(--ink)}.handle{font:600 15px var(--mono);color:var(--teal);margin-inline-start:6px}.tamper{margin:14px 0 0;color:var(--coral);font-weight:600}
+footer h3{font-size:16px;color:var(--ink);margin-bottom:8px}.by{margin:26px 0 0;padding-top:16px;border-top:1px solid var(--line);text-align:center;font:600 16px var(--body);color:var(--ink)}.handle{font:600 15px var(--mono);color:var(--teal);margin-inline-start:6px;text-decoration:none}.tamper{margin:14px 0 0;color:var(--coral);font-weight:600}
 @media (max-width:720px){.rrow{grid-template-columns:1fr;gap:4px}.chart-d{display:none}.chart-m{display:block}.hero{grid-template-columns:1fr;gap:12px}.hero-ring{order:-1;text-align:start}.ring{margin:0}
 .hook,.dims,.fixgrid,.two{grid-template-columns:1fr}.tl::before{inset-inline-start:70px}.tl li{grid-template-columns:62px 1fr;gap:22px}
 .tl li::after{inset-inline-start:64px}.tm{font-size:12px}.tm small{display:block;margin:0}}
