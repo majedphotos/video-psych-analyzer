@@ -24,7 +24,7 @@
   },
   "hook": {
     "time_to_payload_s": 2.4,
-    "what_happens": "شو يصير بأول 3 ثواني بالضبط",
+    "what_happens": "شنو يصير بأول 3 ثواني بالضبط",
     "strengths": ["..."],
     "weaknesses": ["..."],
     "alternatives": [
@@ -49,7 +49,7 @@
     {
       "priority": 1,
       "title": "عنوان قصير",
-      "detail": "شو تغيّر وكيف بالضبط",
+      "detail": "شنو تغيّر وكيف بالضبط",
       "where": "0–3ث",
       "impact": "high|medium|low",
       "effort": "high|medium|low"
@@ -75,7 +75,7 @@
 ## rewrite (السكربت المعدّل — بعد التقييم)
 ```json
 "rewrite": {
-  "goal": "جملة: وش حاول السكربت الجديد يحلّه",
+  "goal": "جملة: شنو حاول السكربت الجديد يحلّه",
   "target_duration_s": 40,
   "changes_summary": ["تغيير ← التعديل رقم N ← السبب"],
   "script": [
